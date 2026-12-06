@@ -11,8 +11,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Minga, comunidad ESPOCH',
-        short_name: 'Minga',
+        name: 'OKa! Comunidad ESPOCH',
+        short_name: 'OKa!',
         description:
           'Productos, servicios, proyectos y eventos de la comunidad universitaria.',
         lang: 'es',

@@ -40,7 +40,7 @@ export function Comunidades() {
                     )}
                   </div>
                   {general ? (
-                    <span className="rounded-full bg-brote/40 px-2 py-1 text-xs text-paramo">Siempre disponible</span>
+                    <span className="rounded-full bg-lila px-2.5 py-1 text-sm font-semibold text-noche">Siempre disponible</span>
                   ) : soyMiembro ? (
                     <Boton
                       variante="secundario"

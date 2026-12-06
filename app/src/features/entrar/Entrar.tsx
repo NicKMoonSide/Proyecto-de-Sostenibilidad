@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router'
 import { useDatos, useSesion } from '../../app/contextos'
 import { useAccion, useConsulta } from '../../app/hooks'
 import { Faja } from '../../components/Faja'
+import { BotonTema } from '../../components/efectos'
 import { LEMA_APP, NOMBRE_APP } from '../../components/marca'
 import { Aviso, Cargando } from '../../components/ui'
 import { USUARIOS_DEMO } from '../../data/seed'
@@ -10,7 +11,7 @@ const ROL_DEMO: Record<string, { rol: string; muestra: string; color: string }> 
   'u-ana': {
     rol: 'Estudiante',
     muestra: 'Contacta, pide sumarse a proyectos y se inscribe en eventos.',
-    color: 'bg-brote text-noche',
+    color: 'bg-brote text-carbon',
   },
   'u-carlos': {
     rol: 'Docente',
@@ -20,12 +21,12 @@ const ROL_DEMO: Record<string, { rol: string; muestra: string; color: string }> 
   'u-lucia': {
     rol: 'Emprendedora',
     muestra: 'Todavía no es de ESPOCH. Lleva el huerto urbano.',
-    color: 'bg-white text-noche',
+    color: 'bg-papel text-noche',
   },
   'u-marco': {
     rol: 'Moderador',
     muestra: 'Revisa denuncias y decide qué se retira.',
-    color: 'bg-noche text-white',
+    color: 'bg-carbon text-nube',
   },
 }
 
@@ -55,9 +56,10 @@ export function Entrar() {
   }
 
   return (
-    <div className="min-h-dvh bg-white">
+    <div className="grano min-h-dvh bg-papel">
       <header className="bg-amaranto text-white">
-        <div className="mx-auto max-w-3xl px-5 pt-14 pb-8">
+        <div className="relative mx-auto max-w-3xl px-5 pt-14 pb-8">
+          <BotonTema className="absolute top-4 right-5" />
           <h1 className="titular text-[min(30vw,11rem)] text-brote">{NOMBRE_APP}</h1>
           <p className="mt-3 max-w-md text-xl font-semibold">{LEMA_APP}.</p>
         </div>

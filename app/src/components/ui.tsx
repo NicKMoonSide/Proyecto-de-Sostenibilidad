@@ -11,8 +11,8 @@ const ICONO_TIPO: Record<TipoPublicacion, LucideIcon> = {
 }
 
 const ESTILO_TIPO: Record<TipoPublicacion, string> = {
-  producto: 'bg-white text-noche',
-  servicio: 'bg-brote text-noche',
+  producto: 'bg-papel text-noche',
+  servicio: 'bg-brote text-carbon',
   proyecto: 'bg-lila text-noche',
   evento: 'bg-amaranto text-white',
 }
@@ -32,7 +32,7 @@ export function InsigniaTipo({ tipo }: { tipo: TipoPublicacion }) {
 
 export function Chip({ children, icono: Icono, claro }: { children: ReactNode; icono?: LucideIcon; claro?: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-sm font-medium text-noche ${claro ? 'bg-white' : 'bg-lila'}`}>
+    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-sm font-medium text-noche ${claro ? 'bg-papel' : 'bg-lila'}`}>
       {Icono && <Icono aria-hidden="true" size={14} strokeWidth={2.25} />}
       {children}
     </span>
@@ -41,8 +41,8 @@ export function Chip({ children, icono: Icono, claro }: { children: ReactNode; i
 
 export function Aviso({ tipo = 'error', children }: { tipo?: 'error' | 'exito' | 'info'; children: ReactNode }) {
   const estilos = {
-    error: 'border-alerta bg-white text-alerta',
-    exito: 'border-noche bg-brote text-noche',
+    error: 'border-alerta bg-papel text-alerta',
+    exito: 'border-noche bg-brote text-carbon',
     info: 'border-noche bg-lila text-noche',
   }
   const Icono = { error: CircleAlert, exito: CircleCheck, info: Info }[tipo]
@@ -86,14 +86,14 @@ export function Titulo({ children, accion, bajada }: { children: ReactNode; acci
 }
 
 export function Tarjeta({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-3xl border-2 border-noche bg-white p-5 ${className}`}>{children}</section>
+  return <section className={`rounded-3xl border-2 border-noche bg-papel p-5 ${className}`}>{children}</section>
 }
 
 const BOTON = {
-  primario: 'bg-amaranto text-white',
-  secundario: 'bg-white text-noche',
-  verde: 'bg-brote text-noche',
-  peligro: 'bg-alerta text-white',
+  primario: 'bg-amaranto text-white hover:bg-brote hover:text-carbon',
+  secundario: 'bg-papel text-noche hover:bg-lila',
+  verde: 'bg-brote text-carbon hover:bg-amaranto hover:text-white',
+  peligro: 'bg-alerta text-papel hover:bg-noche hover:text-papel',
 }
 
 export function Boton({
@@ -134,7 +134,7 @@ export function Campo({
         id,
         'aria-invalid': !!error,
         'aria-describedby': desc,
-        className: `rounded-xl border-2 bg-white px-3 py-2.5 text-base text-noche placeholder:text-noche/50 ${
+        className: `rounded-xl border-2 bg-papel px-3 py-2.5 text-base text-noche placeholder:text-noche/50 ${
           error ? 'border-alerta' : 'border-noche'
         }`,
       })}

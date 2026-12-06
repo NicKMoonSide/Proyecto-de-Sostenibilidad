@@ -12,7 +12,7 @@ function FilaEvento({ e, inscripciones, pasado }: { e: Evento; inscripciones: In
   const d = new Date(e.fechaHora)
   const lleno = e.cupo !== null && total >= e.cupo
   return (
-    <li className={`flex overflow-hidden rounded-2xl border-2 border-noche bg-white ${pasado ? 'opacity-70' : ''}`}>
+    <li className={`flex overflow-hidden rounded-2xl border-2 border-noche bg-papel ${pasado ? 'opacity-70' : ''}`}>
       <div
         className={`flex w-20 shrink-0 flex-col items-center justify-center border-r-2 border-dashed border-noche py-3 ${
           pasado ? 'bg-lila text-noche' : 'bg-amaranto text-white'
@@ -39,7 +39,7 @@ function FilaEvento({ e, inscripciones, pasado }: { e: Evento; inscripciones: In
           )}
           <Chip icono={Users}>{e.cupo === null ? `${total} inscritos` : `${total}/${e.cupo} inscritos`}</Chip>
           {lleno && !pasado && (
-            <span className="rounded-full bg-noche px-2.5 py-0.5 text-sm font-bold text-brote">Cupo lleno</span>
+            <span className="rounded-full bg-carbon px-2.5 py-0.5 text-sm font-bold text-brote">Cupo lleno</span>
           )}
         </div>
       </div>

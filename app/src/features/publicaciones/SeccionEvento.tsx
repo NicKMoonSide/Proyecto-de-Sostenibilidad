@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { motion } from 'motion/react'
 import { Check } from 'lucide-react'
+import { celebrar } from '../../components/celebrar'
 import { useDatos } from '../../app/contextos'
 import { useAccion, useConsulta } from '../../app/hooks'
 import { Aviso, Boton, Tarjeta } from '../../components/ui'
@@ -73,7 +74,7 @@ export function SeccionEvento({ p, usuario, usuarios }: { p: Evento; usuario: Us
       ) : puede.ok ? (
         <Boton
           disabled={accion.ocupado}
-          onClick={() => accion.ejecutar(() => repo.inscribir(p.id, usuario.id), 'Inscripción confirmada.')}
+          onClick={async () => (await accion.ejecutar(() => repo.inscribir(p.id, usuario.id), 'Inscripción confirmada.')) && celebrar()}
         >
           Inscribirme
         </Boton>

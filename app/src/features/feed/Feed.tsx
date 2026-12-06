@@ -5,6 +5,7 @@ import { useCatalogo } from '../../app/hooks'
 import { ListaPublicaciones } from '../../components/TarjetaPublicacion'
 import { Aviso, Cargando, EstadoVacio, Titulo } from '../../components/ui'
 import { feed } from '../../domain/busqueda'
+import { Marquesina } from '../../components/efectos'
 
 /** R3: feed cronológico con tipos diferenciados y filtro por espacio. */
 export function Feed() {
@@ -20,6 +21,9 @@ export function Feed() {
     ...datos.comunidades.map((c) => ({ id: c.id, texto: c.tipo === 'general' ? 'Espacio general' : c.siglas })),
   ]
   const lista = feed(datos.publicaciones, espacio)
+  const ultimos = feed(datos.publicaciones)
+    .slice(0, 6)
+    .map((p) => p.titulo)
 
   return (
     <div>
@@ -28,7 +32,7 @@ export function Feed() {
         accion={
           <Link
             to="/crear"
-            className="pulsable inline-flex items-center gap-1.5 rounded-xl border-2 border-noche bg-brote px-4 py-2 font-bold text-noche"
+            className="pulsable inline-flex items-center gap-1.5 rounded-xl border-2 border-noche bg-brote px-4 py-2 font-bold text-carbon hover:bg-amaranto hover:text-white"
           >
             <Plus aria-hidden="true" size={18} strokeWidth={2.75} />
             Publicar
@@ -37,6 +41,7 @@ export function Feed() {
       >
         Inicio
       </Titulo>
+      <Marquesina textos={ultimos} />
       <div
         role="group"
         aria-label="Espacio"
@@ -50,7 +55,7 @@ export function Feed() {
               type="button"
               aria-pressed={activo}
               onClick={() => setParams(o.id ? { espacio: o.id } : {})}
-              className={`relative rounded-xl px-4 py-1.5 font-bold ${activo ? 'text-white' : 'text-noche hover:bg-white/60'}`}
+              className={`relative rounded-xl px-4 py-1.5 font-bold ${activo ? 'text-white' : 'text-noche hover:bg-brote hover:text-carbon'}`}
             >
               {activo && (
                 <motion.span

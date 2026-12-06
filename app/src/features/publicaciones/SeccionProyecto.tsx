@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
+import { celebrar } from '../../components/celebrar'
 import { useDatos } from '../../app/contextos'
 import { useAccion, useConsulta } from '../../app/hooks'
 import { haceCuanto } from '../../components/formato'
@@ -65,7 +66,7 @@ export function SeccionProyecto({ p, usuario, usuarios }: { p: Proyecto; usuario
                     'Estado actualizado.',
                   )
                 }
-                className="rounded-xl border-2 border-noche bg-white px-3 py-2 text-sm"
+                className="rounded-xl border-2 border-noche bg-papel px-3 py-2 text-sm"
               >
                 {Object.entries(ETIQUETA_ESTADO_PROYECTO).map(([v, t]) => (
                   <option key={v} value={v}>{t}</option>
@@ -93,7 +94,7 @@ export function SeccionProyecto({ p, usuario, usuarios }: { p: Proyecto; usuario
                       <div className="mt-2 flex gap-2">
                         <Boton
                           disabled={accion.ocupado}
-                          onClick={() => accion.ejecutar(() => repo.decidirSolicitud(s.id, usuario.id, 'aceptada'), 'Solicitud aceptada.')}
+                          onClick={async () => (await accion.ejecutar(() => repo.decidirSolicitud(s.id, usuario.id, 'aceptada'), 'Solicitud aceptada.')) && celebrar()}
                         >
                           Aceptar
                         </Boton>
@@ -124,8 +125,10 @@ export function SeccionProyecto({ p, usuario, usuarios }: { p: Proyecto; usuario
               className="grid gap-2"
               onSubmit={async (e) => {
                 e.preventDefault()
-                if (await accion.ejecutar(() => repo.solicitar(p.id, usuario.id, mensaje), 'Solicitud enviada al responsable.'))
+                if (await accion.ejecutar(() => repo.solicitar(p.id, usuario.id, mensaje), 'Solicitud enviada al responsable.')) {
                   setMensaje('')
+                  celebrar()
+                }
               }}
             >
               <label htmlFor="mensaje-solicitud" className="text-sm font-medium">

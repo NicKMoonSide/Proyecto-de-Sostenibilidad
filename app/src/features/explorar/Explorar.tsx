@@ -6,7 +6,7 @@ import { buscar, type Filtros } from '../../domain/busqueda'
 import { CATEGORIAS, ETIQUETA_MODALIDAD, ETIQUETA_TIPO } from '../../domain/etiquetas'
 import type { Modalidad, TipoPublicacion } from '../../domain/tipos'
 
-const campo = 'rounded-xl border-2 border-noche bg-white px-3 py-2 text-sm'
+const campo = 'rounded-xl border-2 border-noche bg-papel px-3 py-2 text-sm'
 
 /** R10.1-R10.3: búsqueda por texto y filtros combinables. */
 export function Explorar() {

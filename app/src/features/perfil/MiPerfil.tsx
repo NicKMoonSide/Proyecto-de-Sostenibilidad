@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { useDatos, useUsuario } from '../../app/contextos'
 import { useAccion, useCatalogo, useConsulta } from '../../app/hooks'
 import { fechaHora } from '../../components/formato'
+import { EntradaEtiquetas } from '../../components/EntradaEtiquetas'
 import { Aviso, Boton, Campo, Cargando, Chip, Tarjeta, Titulo } from '../../components/ui'
 import { ETIQUETA_ESTADO_SOLICITUD, ETIQUETA_TIPO } from '../../domain/etiquetas'
 import type { Usuario } from '../../domain/tipos'
@@ -28,10 +29,12 @@ function FormularioPerfil({ usuario }: { usuario: Usuario }) {
   const [errores, setErrores] = useState<Errores>({})
   const set = (k: keyof BorradorPerfil, v: string) => setP((x) => ({ ...x, [k]: v }))
 
-  const campo = (k: keyof BorradorPerfil, etiqueta: string, op: { area?: boolean; tipo?: string; ayuda?: string } = {}) => (
+  const campo = (k: keyof BorradorPerfil, etiqueta: string, op: { area?: boolean; tipo?: string; ayuda?: string; etiquetas?: boolean } = {}) => (
     <Campo id={`perfil-${k}`} etiqueta={etiqueta} error={errores[k]} ayuda={op.ayuda}>
       {(props) =>
-        op.area ? (
+        op.etiquetas ? (
+          <EntradaEtiquetas id={props.id} valor={p[k] ?? ''} onCambio={(v) => set(k, v)} invalido={props['aria-invalid']} descripcion={props['aria-describedby']} />
+        ) : op.area ? (
           <textarea {...props} rows={3} value={p[k] ?? ''} onChange={(e) => set(k, e.target.value)} />
         ) : (
           <input {...props} type={op.tipo ?? 'text'} value={p[k] ?? ''} onChange={(e) => set(k, e.target.value)} />
@@ -56,8 +59,8 @@ function FormularioPerfil({ usuario }: { usuario: Usuario }) {
         {campo('nombre', 'Nombre')}
         {campo('carrera', 'Carrera o formación (opcional)')}
         {campo('biografia', 'Biografía (opcional)', { area: true })}
-        {campo('habilidades', 'Habilidades (opcional)', { ayuda: 'Separadas por comas.' })}
-        {campo('intereses', 'Intereses (opcional)', { ayuda: 'Separados por comas.' })}
+        {campo('habilidades', 'Habilidades (opcional)', { etiquetas: true, ayuda: 'Pon una coma después de cada habilidad.' })}
+        {campo('intereses', 'Intereses (opcional)', { etiquetas: true, ayuda: 'Pon una coma después de cada interés.' })}
         {campo('experiencia', 'Experiencia (opcional)', { area: true, ayuda: 'Si estás en primeros semestres, puedes dejarlo vacío.' })}
         {campo('portafolio', 'Portafolio o enlace (opcional)', { tipo: 'url' })}
         {campo('correoEspoch', 'Correo institucional ESPOCH (opcional)', { tipo: 'email', ayuda: 'No es obligatorio para usar la plataforma.' })}

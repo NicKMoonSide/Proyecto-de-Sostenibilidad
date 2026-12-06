@@ -91,7 +91,7 @@ function Panel() {
         {datos.acciones.length === 0 ? (
           <EstadoVacio>Aún no hay acciones registradas.</EstadoVacio>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-noche bg-white">
+          <div className="overflow-x-auto rounded-xl border border-noche bg-papel">
             <table className="w-full text-left text-sm">
               <thead className="bg-lila text-sm font-bold text-noche">
                 <tr>

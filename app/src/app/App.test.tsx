@@ -22,7 +22,7 @@ const nav = () => screen.getByRole('navigation', { name: 'Principal' })
 describe('sesión simulada (R1)', () => {
   it('sin sesión redirige a Entrar y al elegir usuario muestra el feed', async () => {
     montar('/eventos')
-    expect(await screen.findByRole('heading', { name: 'Minga' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'OKa!' })).toBeInTheDocument()
     await userEvent.click(await screen.findByRole('button', { name: /Ana Paredes/ }))
     expect(await screen.findByRole('heading', { name: 'Inicio' })).toBeInTheDocument()
     expect(screen.getByLabelText('Usuario actual')).toHaveTextContent('Ana Paredes')
@@ -137,5 +137,32 @@ describe('crear publicación (R9)', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Publicar' }))
     expect(await screen.findByRole('heading', { level: 1, name: 'Mochila de laptop' })).toBeInTheDocument()
     expect(screen.getByText('Consultar precio')).toBeInTheDocument()
+  })
+})
+
+describe('identidad OKa!', () => {
+  it('cada coma convierte el texto en un cuadro y se puede quitar', async () => {
+    montar('/perfil', 'u-lucia')
+    const campo = await screen.findByLabelText('Intereses (opcional)')
+    const lista = () => within(screen.getAllByRole('list', { name: 'Elementos agregados' })[1])
+    expect(lista().getByText('Huertos urbanos')).toBeInTheDocument()
+    await userEvent.type(campo, 'Reciclaje, Música,')
+    expect(lista().getByText('Reciclaje')).toBeInTheDocument()
+    expect(lista().getByText('Música')).toBeInTheDocument()
+    expect(campo).toHaveValue('')
+    await userEvent.click(screen.getByRole('button', { name: 'Quitar Reciclaje' }))
+    expect(lista().queryByText('Reciclaje')).toBeNull()
+    await userEvent.click(screen.getByRole('button', { name: 'Guardar perfil' }))
+    expect(await screen.findByText('Perfil guardado.')).toBeInTheDocument()
+    expect(lista().getByText('Música')).toBeInTheDocument()
+  })
+
+  it('el modo oscuro se activa y se recuerda', async () => {
+    montar('/', 'u-ana')
+    await userEvent.click(await screen.findByRole('button', { name: 'Cambiar a modo oscuro' }))
+    expect(document.documentElement).toHaveClass('dark')
+    expect(localStorage.getItem('oka:tema')).toBe('oscuro')
+    await userEvent.click(screen.getByRole('button', { name: 'Cambiar a modo claro' }))
+    expect(document.documentElement).not.toHaveClass('dark')
   })
 })

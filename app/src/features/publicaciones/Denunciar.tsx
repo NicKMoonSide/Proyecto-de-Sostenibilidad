@@ -14,7 +14,7 @@ export function Denunciar({ p, usuario }: { p: Publicacion; usuario: Usuario }) 
   const [enviada, setEnviada] = useState(false)
 
   return (
-    <details className="rounded-xl border border-noche bg-white p-4 text-sm">
+    <details className="rounded-xl border border-noche bg-papel p-4 text-sm">
       <summary className="cursor-pointer font-medium text-alerta">Denunciar publicación</summary>
       {enviada ? (
         <div className="mt-3">
@@ -33,7 +33,7 @@ export function Denunciar({ p, usuario }: { p: Publicacion; usuario: Usuario }) 
             id="motivo"
             value={motivo}
             onChange={(e) => setMotivo(e.target.value as MotivoDenuncia)}
-            className="rounded-xl border-2 border-noche bg-white px-3 py-2"
+            className="rounded-xl border-2 border-noche bg-papel px-3 py-2"
           >
             {MOTIVOS_DENUNCIA.map((m) => (
               <option key={m} value={m}>{ETIQUETA_MOTIVO[m]}</option>

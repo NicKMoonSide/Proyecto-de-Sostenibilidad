@@ -1,7 +1,9 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
+import { celebrar } from '../../components/celebrar'
 import { useDatos, useUsuario } from '../../app/contextos'
 import { useAccion, useCatalogo } from '../../app/hooks'
+import { EntradaEtiquetas } from '../../components/EntradaEtiquetas'
 import { Aviso, Boton, Campo, Cargando, InsigniaTipo, Tarjeta, Titulo } from '../../components/ui'
 import { CATEGORIAS, ETIQUETA_MODALIDAD, ETIQUETA_TIPO } from '../../domain/etiquetas'
 import type { Modalidad, Publicacion, TipoPublicacion } from '../../domain/tipos'
@@ -38,7 +40,7 @@ export function Crear() {
               <button
                 type="button"
                 onClick={() => setB({ ...borradorVacio(t), comunidadId: 'c-general' })}
-                className="flex h-full w-full flex-col items-start gap-2 pulsable rounded-3xl border-2 border-noche bg-white p-5 text-left hover:bg-lila"
+                className="flex h-full w-full flex-col items-start gap-2 pulsable rounded-3xl border-2 border-noche bg-papel p-5 text-left hover:bg-lila"
               >
                 <InsigniaTipo tipo={t} />
                 <span className="text-sm text-noche/75">{DESCRIPCION_TIPO[t]}</span>
@@ -67,13 +69,18 @@ export function Crear() {
     const ok = await accion.ejecutar(async () => {
       creada = await repo.crearPublicacion(usuario.id, b)
     })
-    if (ok && creada) navegar(`/publicacion/${creada.id}`)
+    if (ok && creada) {
+      celebrar()
+      navegar(`/publicacion/${creada.id}`)
+    }
   }
 
-  const txt = (k: keyof BorradorPublicacion, etiqueta: string, op: { tipo?: string; ayuda?: string; area?: boolean } = {}) => (
+  const txt = (k: keyof BorradorPublicacion, etiqueta: string, op: { tipo?: string; ayuda?: string; area?: boolean; etiquetas?: boolean } = {}) => (
     <Campo id={`c-${k}`} etiqueta={etiqueta} error={errores[k]} ayuda={op.ayuda}>
       {(props) =>
-        op.area ? (
+        op.etiquetas ? (
+          <EntradaEtiquetas id={props.id} valor={String(b[k])} onCambio={(v) => set(k, v as never)} invalido={props['aria-invalid']} descripcion={props['aria-describedby']} />
+        ) : op.area ? (
           <textarea {...props} rows={4} value={String(b[k])} onChange={(e) => set(k, e.target.value as never)} />
         ) : (
           <input {...props} type={op.tipo ?? 'text'} value={String(b[k])} onChange={(e) => set(k, e.target.value as never)} />
@@ -156,14 +163,14 @@ export function Crear() {
           )}
           {b.tipo === 'servicio' && (
             <>
-              {txt('habilidades', 'Habilidades (opcional)', { ayuda: 'Separadas por comas.' })}
+              {txt('habilidades', 'Habilidades (opcional)', { etiquetas: true, ayuda: 'Escribe y pon una coma para crear cada cuadro.' })}
               {txt('condiciones', 'Condiciones (opcional)', { ayuda: 'Precio, horarios, plazos…' })}
             </>
           )}
           {b.tipo === 'proyecto' && (
             <>
               {txt('objetivos', 'Objetivos', { area: true })}
-              {txt('habilidades', 'Habilidades requeridas (opcional)', { ayuda: 'Separadas por comas.' })}
+              {txt('habilidades', 'Habilidades requeridas (opcional)', { etiquetas: true, ayuda: 'Escribe y pon una coma para crear cada cuadro.' })}
               {txt('colaboradoresNecesarios', 'Colaboradores necesarios', { tipo: 'number' })}
             </>
           )}
