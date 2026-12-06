@@ -27,7 +27,18 @@ flowchart LR
 ## Specs
 | Spec | Estado | Requisitos | Diseño | Tareas |
 |---|---|---|---|---|
-| _ninguna todavía_ | | | | |
+| `prototipo-mvp` | En implementación | ✅ R1-R14 | ✅ | 1/10 |
+
+Origen de los requisitos: [[Especificacion Original]] · Alcance: [[Vision del Proyecto]].
+
+### Próximas specs (días 2 a 14)
+| Spec | Contenido |
+|---|---|
+| `backend-supabase` | Auth real (correo y Google), Postgres, RLS |
+| `mensajeria-contacto` | Contacto acotado y mensajes vinculados a publicaciones |
+| `notificaciones-correo` | Notificaciones internas y por correo |
+| `privacidad-moderacion` | LOPDP, retención, apelaciones, antispam |
+| `pruebas-e2e` | Flujos críticos end-to-end y piloto ESPOCH |
 
 ## Formato de requisito (EARS)
 `CUANDO <evento> ENTONCES el sistema DEBERÁ <respuesta>`

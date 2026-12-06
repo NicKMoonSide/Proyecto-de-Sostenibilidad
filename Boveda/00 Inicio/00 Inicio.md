@@ -58,7 +58,16 @@ SORT actualizado DESC
 LIMIT 10
 ```
 
+## 🚀 Accesos rápidos
+- [[Vision del Proyecto]] · [[Especificacion Original]]
+- [[Arquitectura General]] · [[Estructura del Repositorio]] · [[Matriz de Permisos]]
+- [[Indice de Specs]] (spec activa: `.kiro/specs/prototipo-mvp`)
+- [[Guia - Subir a GitHub y desplegar en Vercel]]
+
 ## ❓ Pendientes abiertos
-- [ ] Elegir plataforma: web, PWA o móvil ([[ADR-0002 Plataforma]])
-- [ ] Definir el problema y los usuarios ([[Vision del Proyecto]])
-- [ ] Crear la primera spec en `.kiro/specs/`
+- [x] Elegir plataforma ([[ADR-0002 Plataforma]]): web + PWA
+- [x] Definir el problema y los usuarios ([[Vision del Proyecto]])
+- [x] Crear la primera spec: `prototipo-mvp`
+- [ ] Subir el repositorio a GitHub y desplegar en Vercel (lo hace el responsable)
+- [ ] Abrir la spec `backend-supabase`
+- [ ] Resolver las preguntas abiertas de [[Vision del Proyecto]]

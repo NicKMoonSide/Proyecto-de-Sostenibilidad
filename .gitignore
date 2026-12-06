@@ -2,7 +2,10 @@
 .env.*
 node_modules/
 dist/
+dev-dist/
 build/
+coverage/
+.vercel/
 .DS_Store
 Boveda/.obsidian/workspace.json
 Boveda/.obsidian/workspaces.json
