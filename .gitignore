@@ -1,0 +1,8 @@
+.env
+.env.*
+node_modules/
+dist/
+build/
+.DS_Store
+Boveda/.obsidian/workspace.json
+Boveda/.obsidian/workspaces.json
