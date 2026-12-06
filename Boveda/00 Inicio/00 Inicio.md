@@ -63,6 +63,7 @@ LIMIT 10
 - [[Arquitectura General]] · [[Estructura del Repositorio]] · [[Matriz de Permisos]]
 - [[Indice de Specs]] (spec activa: `.kiro/specs/prototipo-mvp`)
 - [[Guia - Subir a GitHub y desplegar en Vercel]]
+- [[Pantallas del Prototipo]] · [[Estrategia de Pruebas]]
 
 ## ❓ Pendientes abiertos
 - [x] Elegir plataforma ([[ADR-0002 Plataforma]]): web + PWA

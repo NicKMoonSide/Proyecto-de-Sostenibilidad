@@ -27,7 +27,7 @@ flowchart LR
 ## Specs
 | Spec | Estado | Requisitos | Diseño | Tareas |
 |---|---|---|---|---|
-| `prototipo-mvp` | En implementación | ✅ R1-R14 | ✅ | 1/10 |
+| `prototipo-mvp` | Implementada (falta desplegar) | ✅ R1-R14 | ✅ | 10/10 |
 
 Origen de los requisitos: [[Especificacion Original]] · Alcance: [[Vision del Proyecto]].
 
