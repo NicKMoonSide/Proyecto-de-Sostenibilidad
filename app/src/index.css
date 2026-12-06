@@ -1,11 +1,70 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque/standard.css';
+
+/* Dirección visual «La Minga»: Boveda/04 Diseno/Direccion Visual - La Minga.md */
+@theme {
+  --color-noche: #2a0845;
+  --color-amaranto: #6a1bb0;
+  --color-lila: #ebddff;
+  --color-brote: #7be36f;
+  --color-paramo: #0e6a3c;
+  --color-alerta: #b42318;
+
+  --font-sans: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+
+  --shadow-dura: 4px 4px 0 0 var(--color-noche);
+  --shadow-dura-sm: 2px 2px 0 0 var(--color-noche);
+}
+
+@layer base {
+  html {
+    color: var(--color-noche);
+    background: #fff;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-brote);
+    color: var(--color-noche);
+  }
+}
+
+@utility titular {
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+}
+
+@utility condensada {
+  font-stretch: 75%;
+}
+
+/* Botones que se hunden al pulsar. */
+@utility pulsable {
+  box-shadow: var(--shadow-dura);
+  transition:
+    transform 90ms ease-out,
+    box-shadow 90ms ease-out;
+  &:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 0 var(--color-noche);
+  }
+}
 
 /* R2.4: foco visible al navegar con teclado. */
 :focus-visible {
-  outline: 3px solid #059669;
+  outline: 3px solid var(--color-brote);
   outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--color-noche);
+  border-radius: 6px;
 }
 
-html {
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

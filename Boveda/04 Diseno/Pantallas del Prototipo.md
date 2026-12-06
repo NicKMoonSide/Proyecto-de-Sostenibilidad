@@ -8,7 +8,7 @@ tags: [diseno, ux, pantallas, prototipo]
 # Pantallas del Prototipo
 
 > [!summary] TL;DR
-> Navegación inferior en el móvil y lateral en el escritorio. Cada tipo de publicación tiene color e insignia propios: producto ámbar, servicio celeste, proyecto violeta y evento verde.
+> Identidad «La Minga» ([[Direccion Visual - La Minga]]): navegación inferior en el móvil y lateral en el escritorio, faja tejida y una forma distinta por tipo de publicación.
 
 ## Mapa de navegación
 ```mermaid
@@ -23,18 +23,21 @@ flowchart LR
     D --> M[Moderación<br/>solo moderador]
 ```
 
-## Capturas (2026-12-05)
+## Capturas (rediseño, 2026-12-05)
 Feed en el móvil:
-![[prototipo-feed-movil.png|300]]
+![[minga-feed-movil.png|300]]
 
 Feed en el escritorio:
-![[prototipo-feed-escritorio.png]]
+![[minga-feed-escritorio.png]]
 
-Evento visto por su organizador (lista de inscritos):
-![[prototipo-evento-organizador.png]]
+Detalle de evento con el sello de inscripción:
+![[minga-evento.png|300]]
 
-Cola de moderación:
-![[prototipo-moderacion.png]]
+Agenda de eventos:
+![[minga-eventos.png]]
+
+Entrar:
+![[minga-entrar-movil.png|300]]
 
 ## Rutas
 | Ruta | Pantalla |
@@ -53,3 +56,4 @@ Cola de moderación:
 | Fecha | Cambio |
 |---|---|
 | 2026-12-05 | Creación (Kiro) |
+| 2026-12-05 | Capturas del rediseño «La Minga» (Kiro) |

@@ -1,15 +1,40 @@
 import { useNavigate } from 'react-router'
 import { useDatos, useSesion } from '../../app/contextos'
 import { useAccion, useConsulta } from '../../app/hooks'
+import { Faja } from '../../components/Faja'
+import { LEMA_APP, NOMBRE_APP } from '../../components/marca'
 import { Aviso, Cargando } from '../../components/ui'
 import { USUARIOS_DEMO } from '../../data/seed'
 
-const ROL_DEMO: Record<string, string> = {
-  'u-ana': 'Estudiante de la ESPOCH. Ve contactos, solicita colaborar y se inscribe a eventos.',
-  'u-carlos': 'Docente. Organiza el «Taller de Python» y es responsable de la «App de reciclaje».',
-  'u-lucia': 'Emprendedora sin comunidad declarada. Responsable del «Huerto urbano».',
-  'u-marco': 'Moderador. Revisa denuncias y aplica medidas.',
+const ROL_DEMO: Record<string, { rol: string; muestra: string; color: string }> = {
+  'u-ana': {
+    rol: 'Estudiante',
+    muestra: 'Contacta, pide sumarse a proyectos y se inscribe en eventos.',
+    color: 'bg-brote text-noche',
+  },
+  'u-carlos': {
+    rol: 'Docente',
+    muestra: 'Organiza el taller de Python y decide quién entra a la app de reciclaje.',
+    color: 'bg-lila text-noche',
+  },
+  'u-lucia': {
+    rol: 'Emprendedora',
+    muestra: 'Todavía no es de ESPOCH. Lleva el huerto urbano.',
+    color: 'bg-white text-noche',
+  },
+  'u-marco': {
+    rol: 'Moderador',
+    muestra: 'Revisa denuncias y decide qué se retira.',
+    color: 'bg-noche text-white',
+  },
 }
+
+const iniciales = (n: string) =>
+  n
+    .split(' ')
+    .slice(0, 2)
+    .map((x) => x[0])
+    .join('')
 
 /** R1: sesión simulada con usuarios de demostración. */
 export function Entrar() {
@@ -30,45 +55,60 @@ export function Entrar() {
   }
 
   return (
-    <main id="contenido" className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-5 px-4 py-10">
-      <div className="text-center">
-        <p className="text-4xl" aria-hidden="true">🌱</p>
-        <h1 className="mt-2 text-3xl font-bold text-emerald-800">Plataforma Comunitaria</h1>
-        <p className="mt-1 text-slate-600">Productos, servicios, proyectos y eventos de la comunidad universitaria.</p>
-      </div>
-      <Aviso tipo="info">
-        <strong>Prototipo con sesión simulada.</strong> Elige un usuario de demostración. El registro con correo o
-        Google llegará con el backend.
-      </Aviso>
-      {exito && <Aviso tipo="exito">{exito}</Aviso>}
-      <h2 className="text-lg font-semibold">Entrar como…</h2>
-      {!usuarios ? (
-        <Cargando />
-      ) : (
-        <ul className="grid gap-3">
-          {USUARIOS_DEMO.map((id) => {
-            const u = usuarios.find((x) => x.id === id)
-            if (!u) return null
-            return (
-              <li key={id}>
-                <button
-                  type="button"
-                  onClick={() => elegir(id)}
-                  className={`w-full rounded-xl border bg-white p-4 text-left shadow-sm hover:border-emerald-500 ${
-                    usuarioId === id ? 'border-emerald-600' : 'border-slate-200'
-                  }`}
-                >
-                  <span className="block font-semibold text-slate-900">{u.nombre}</span>
-                  <span className="block text-sm text-slate-600">{ROL_DEMO[id]}</span>
-                </button>
-              </li>
-            )
-          })}
-        </ul>
-      )}
-      <button type="button" onClick={reiniciar} className="self-center text-sm text-slate-500 underline">
-        Reiniciar demo
-      </button>
-    </main>
+    <div className="min-h-dvh bg-white">
+      <header className="bg-amaranto text-white">
+        <div className="mx-auto max-w-3xl px-5 pt-14 pb-8">
+          <h1 className="titular text-[min(30vw,11rem)] text-brote">{NOMBRE_APP}</h1>
+          <p className="mt-3 max-w-md text-xl font-semibold">{LEMA_APP}.</p>
+        </div>
+        <Faja tejer />
+      </header>
+
+      <main id="contenido" className="mx-auto grid max-w-3xl gap-5 px-5 py-8">
+        <Aviso tipo="info">
+          Esto es un prototipo y la sesión es simulada. Elige con quién entrar; el registro con correo o Google
+          llegará con el backend.
+        </Aviso>
+        {exito && <Aviso tipo="exito">{exito}</Aviso>}
+        <h2 className="titular text-4xl">Entrar como…</h2>
+        {!usuarios ? (
+          <Cargando />
+        ) : (
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {USUARIOS_DEMO.map((id) => {
+              const u = usuarios.find((x) => x.id === id)
+              const demo = ROL_DEMO[id]
+              if (!u || !demo) return null
+              return (
+                <li key={id}>
+                  <button
+                    type="button"
+                    onClick={() => elegir(id)}
+                    className={`pulsable flex h-full w-full items-start gap-3 rounded-3xl border-2 border-noche p-4 text-left ${demo.color} ${
+                      usuarioId === id ? 'ring-4 ring-amaranto ring-offset-2' : ''
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="titular grid size-14 shrink-0 place-items-center rounded-full border-2 border-current text-2xl"
+                    >
+                      {iniciales(u.nombre)}
+                    </span>
+                    <span>
+                      <span className="block text-sm font-bold opacity-80">{demo.rol}</span>
+                      <span className="titular block text-3xl">{u.nombre}</span>
+                      <span className="mt-1 block text-[15px] opacity-90">{demo.muestra}</span>
+                    </span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+        <button type="button" onClick={reiniciar} className="justify-self-start font-semibold text-paramo underline">
+          Reiniciar demo
+        </button>
+      </main>
+    </div>
   )
 }

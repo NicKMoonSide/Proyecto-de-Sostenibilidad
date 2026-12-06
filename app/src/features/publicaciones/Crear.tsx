@@ -31,17 +31,17 @@ export function Crear() {
     return (
       <div>
         <Titulo>Crear publicación</Titulo>
-        <p className="mb-4 text-slate-600">Paso 1 de 2: ¿qué quieres publicar?</p>
+        <p className="mb-4 text-noche/75">Paso 1 de 2: ¿qué quieres publicar?</p>
         <ul className="grid gap-3 sm:grid-cols-2">
           {(Object.keys(ETIQUETA_TIPO) as TipoPublicacion[]).map((t) => (
             <li key={t}>
               <button
                 type="button"
                 onClick={() => setB({ ...borradorVacio(t), comunidadId: 'c-general' })}
-                className="flex h-full w-full flex-col items-start gap-2 rounded-xl border border-slate-200 bg-white p-4 text-left shadow-sm hover:border-emerald-500"
+                className="flex h-full w-full flex-col items-start gap-2 pulsable rounded-3xl border-2 border-noche bg-white p-5 text-left hover:bg-lila"
               >
                 <InsigniaTipo tipo={t} />
-                <span className="text-sm text-slate-600">{DESCRIPCION_TIPO[t]}</span>
+                <span className="text-sm text-noche/75">{DESCRIPCION_TIPO[t]}</span>
               </button>
             </li>
           ))}
@@ -89,9 +89,9 @@ export function Crear() {
       <Titulo>
         Nuevo {ETIQUETA_TIPO[b.tipo].toLowerCase()}
       </Titulo>
-      <p className="mb-4 text-sm text-slate-600">
+      <p className="mb-4 text-sm text-noche/75">
         Paso 2 de 2.{' '}
-        <button type="button" className="text-emerald-800 underline" onClick={() => (setB(null), setErrores({}))}>
+        <button type="button" className="text-paramo underline" onClick={() => (setB(null), setErrores({}))}>
           Cambiar tipo
         </button>
       </p>
@@ -183,13 +183,13 @@ export function Crear() {
               />
               <span>
                 Mostrar mi contacto a quien pulse «Contactar».{' '}
-                <Link to="/perfil" className="text-emerald-800 underline">Revisa tus datos de contacto</Link>.
+                <Link to="/perfil" className="text-paramo underline">Revisa tus datos de contacto</Link>.
               </span>
             </label>
           )}
         </Tarjeta>
 
-        <p className="text-sm text-slate-500">La publicación será visible de inmediato y podrá ser denunciada si incumple las normas.</p>
+        <p className="text-sm text-noche/70">La publicación será visible de inmediato y podrá ser denunciada si incumple las normas.</p>
         <Boton type="submit" disabled={accion.ocupado} className="justify-self-start">
           Publicar
         </Boton>

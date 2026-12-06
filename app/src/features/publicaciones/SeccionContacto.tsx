@@ -12,7 +12,7 @@ export function SeccionContacto({ p, autor, usuario }: { p: Producto | Servicio;
 
   return (
     <Tarjeta>
-      <h2 className="mb-2 text-lg font-semibold">Contacto</h2>
+      <h2 className="mb-2 titular text-3xl">Contacto</h2>
       {!visible ? (
         <Boton onClick={() => setVisible(true)}>Contactar al {rol}</Boton>
       ) : !permitido ? (
@@ -26,7 +26,7 @@ export function SeccionContacto({ p, autor, usuario }: { p: Producto | Servicio;
           {correo && (
             <li>
               Correo:{' '}
-              <a className="text-emerald-800 underline" href={`mailto:${correo}?subject=${encodeURIComponent(p.titulo)}`}>
+              <a className="text-paramo underline" href={`mailto:${correo}?subject=${encodeURIComponent(p.titulo)}`}>
                 {correo}
               </a>
             </li>
@@ -35,7 +35,7 @@ export function SeccionContacto({ p, autor, usuario }: { p: Producto | Servicio;
             <li>
               WhatsApp:{' '}
               <a
-                className="text-emerald-800 underline"
+                className="text-paramo underline"
                 href={`https://wa.me/${whatsapp.replace(/\D/g, '')}`}
                 target="_blank"
                 rel="noopener noreferrer"

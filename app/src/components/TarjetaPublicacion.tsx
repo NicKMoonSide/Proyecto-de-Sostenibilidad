@@ -1,61 +1,148 @@
 import { Link } from 'react-router'
+import { Laptop, MapPin, Users } from 'lucide-react'
 import { ETIQUETA_ESTADO_PROYECTO, ETIQUETA_MODALIDAD } from '../domain/etiquetas'
-import type { Comunidad, Publicacion, Usuario } from '../domain/tipos'
-import { fechaHora, haceCuanto, precio } from './formato'
+import type { Comunidad, Evento, Producto, Proyecto, Publicacion, Servicio, Usuario } from '../domain/tipos'
+import { haceCuanto, precio } from './formato'
 import { Chip, InsigniaTipo } from './ui'
 
-const BORDE: Record<Publicacion['tipo'], string> = {
-  producto: 'border-l-amber-400',
-  servicio: 'border-l-sky-400',
-  proyecto: 'border-l-violet-400',
-  evento: 'border-l-emerald-500',
-}
+// Cada tipo tiene forma propia (Direccion Visual - La Minga): la forma
+// comunica qué es la publicación antes de leerla.
 
-function Detalle({ p }: { p: Publicacion }) {
-  switch (p.tipo) {
-    case 'producto':
-      return <span className="font-semibold text-slate-900">{precio(p.precio)}</span>
-    case 'servicio':
-      return p.condiciones ? <span>{p.condiciones}</span> : null
-    case 'proyecto':
-      return <span>{ETIQUETA_ESTADO_PROYECTO[p.estadoProyecto]} · {p.colaboradoresNecesarios} colaboradores</span>
-    case 'evento':
-      return <span className="font-medium text-emerald-800">📅 {fechaHora(p.fechaHora)}</span>
-  }
-}
-
-export function TarjetaPublicacion({
-  p,
-  autor,
-  comunidad,
-}: {
-  p: Publicacion
+interface Props<P extends Publicacion> {
+  p: P
   autor?: Usuario
   comunidad?: Comunidad
-}) {
+}
+
+function Enlace({ p, className = '' }: { p: Publicacion; className?: string }) {
   return (
-    <article
-      aria-label={p.titulo}
-      className={`rounded-xl border border-l-4 border-slate-200 bg-white p-4 shadow-sm transition hover:shadow-md ${BORDE[p.tipo]}`}
-    >
-      <div className="mb-2 flex flex-wrap items-center gap-2">
-        <InsigniaTipo tipo={p.tipo} />
-        {comunidad && <Chip>{comunidad.siglas}</Chip>}
-        {p.modalidad && <Chip>{ETIQUETA_MODALIDAD[p.modalidad]}</Chip>}
-        <span className="ml-auto text-xs text-slate-500">{haceCuanto(p.creadoEn)}</span>
-      </div>
-      <h2 className="text-lg font-semibold text-slate-900">
-        <Link to={`/publicacion/${p.id}`} className="hover:underline focus-visible:underline">
-          {p.titulo}
-        </Link>
-      </h2>
-      <p className="mt-1 line-clamp-2 text-sm text-slate-600">{p.descripcion}</p>
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
-        <Detalle p={p} />
-        {autor && <span className="text-xs">por {autor.nombre}</span>}
+    <h2 className={`titular text-[26px] leading-[0.98] ${className}`}>
+      <Link to={`/publicacion/${p.id}`} className="decoration-2 underline-offset-4 hover:underline">
+        {p.titulo}
+      </Link>
+    </h2>
+  )
+}
+
+function Metadatos({ p, comunidad, claro }: { p: Publicacion; comunidad?: Comunidad; claro?: boolean }) {
+  return (
+    <div className="flex flex-wrap items-center gap-1.5">
+      <InsigniaTipo tipo={p.tipo} />
+      {comunidad && <Chip claro={claro}>{comunidad.tipo === 'general' ? 'General' : comunidad.siglas}</Chip>}
+      {p.modalidad && (
+        <Chip claro={claro} icono={p.modalidad === 'presencial' ? MapPin : Laptop}>{ETIQUETA_MODALIDAD[p.modalidad]}</Chip>
+      )}
+    </div>
+  )
+}
+
+function Pie({ p, autor }: { p: Publicacion; autor?: Usuario }) {
+  return (
+    <p className="mt-3 text-sm text-noche/75">
+      {autor ? `De ${autor.nombre}, ` : ''}
+      {haceCuanto(p.creadoEn)}
+    </p>
+  )
+}
+
+/** Producto: etiqueta de precio con esquina en punta y ojal. */
+function TarjetaProducto({ p, autor, comunidad }: Props<Producto>) {
+  const forma = '[clip-path:polygon(26px_0,100%_0,100%_100%,26px_100%,0_50%)]'
+  return (
+    <article aria-label={p.titulo} className={`bg-noche p-[2px] ${forma}`}>
+      <div className={`relative bg-white py-4 pr-4 pl-11 ${forma}`}>
+        <span aria-hidden="true" className="absolute top-1/2 left-[14px] size-3 -translate-y-1/2 rounded-full border-2 border-noche bg-lila" />
+        <Metadatos p={p} comunidad={comunidad} />
+        <div className="mt-2 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+          <Enlace p={p} />
+          <span className="titular text-3xl text-amaranto">{precio(p.precio)}</span>
+        </div>
+        <p className="mt-1 line-clamp-2 text-noche/80">{p.descripcion}</p>
+        <Pie p={p} autor={autor} />
       </div>
     </article>
   )
+}
+
+/** Servicio: tarjeta de oficio con franja verde gruesa. */
+function TarjetaServicio({ p, autor, comunidad }: Props<Servicio>) {
+  return (
+    <article aria-label={p.titulo} className="flex overflow-hidden rounded-2xl border-2 border-noche bg-white">
+      <div aria-hidden="true" className="w-4 shrink-0 border-r-2 border-noche bg-brote" />
+      <div className="min-w-0 flex-1 p-4">
+        <Metadatos p={p} comunidad={comunidad} />
+        <Enlace p={p} className="mt-2" />
+        <p className="mt-1 line-clamp-2 text-noche/80">{p.descripcion}</p>
+        {p.condiciones && <p className="mt-2 font-semibold text-paramo">{p.condiciones}</p>}
+        <Pie p={p} autor={autor} />
+      </div>
+    </article>
+  )
+}
+
+/** Proyecto: retazo cosido (costura punteada) sobre lila. */
+function TarjetaProyecto({ p, autor, comunidad }: Props<Proyecto>) {
+  return (
+    <article
+      aria-label={p.titulo}
+      className="rounded-[34px_12px_34px_12px] border-2 border-noche bg-lila p-5 outline-2 -outline-offset-[9px] outline-noche/55 outline-dashed"
+    >
+      <Metadatos p={p} comunidad={comunidad} claro />
+      <Enlace p={p} className="mt-2" />
+      <p className="mt-1 line-clamp-2 text-noche/80">{p.descripcion}</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <span className="inline-flex items-center gap-1 rounded-full border-2 border-noche bg-white px-2.5 py-0.5 text-sm font-bold">
+          <Users aria-hidden="true" size={15} strokeWidth={2.5} />
+          Necesita {p.colaboradoresNecesarios} personas
+        </span>
+        <span className="rounded-full bg-noche px-2.5 py-0.5 text-sm font-semibold text-brote">
+          {ETIQUETA_ESTADO_PROYECTO[p.estadoProyecto]}
+        </span>
+      </div>
+      <Pie p={p} autor={autor} />
+    </article>
+  )
+}
+
+/** Evento: entrada con talón de fecha y perforación. */
+function TarjetaEvento({ p, autor, comunidad }: Props<Evento>) {
+  const f = new Date(p.fechaHora)
+  const hora = f.toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+  return (
+    <article aria-label={p.titulo} className="relative flex rounded-2xl border-2 border-noche bg-white">
+      <div className="flex w-24 shrink-0 flex-col items-center justify-center rounded-l-[14px] bg-amaranto px-2 py-4 text-white">
+        <span className="titular text-6xl">{f.getDate()}</span>
+        <span className="condensada text-lg font-bold lowercase">
+          {f.toLocaleDateString('es-EC', { month: 'short' }).replace('.', '')}
+        </span>
+        <span className="mt-1 rounded-full bg-brote px-2 text-sm font-bold text-noche">{hora}</span>
+      </div>
+      <div aria-hidden="true" className="relative w-0 border-l-2 border-dashed border-noche">
+        <span className="absolute -top-[2px] -left-[9px] h-[9px] w-4 rounded-b-full border-2 border-t-0 border-noche bg-white" />
+        <span className="absolute -bottom-[2px] -left-[9px] h-[9px] w-4 rounded-t-full border-2 border-b-0 border-noche bg-white" />
+      </div>
+      <div className="min-w-0 flex-1 p-4">
+        <Metadatos p={p} comunidad={comunidad} />
+        <Enlace p={p} className="mt-2" />
+        <p className="mt-1 line-clamp-2 text-noche/80">{p.descripcion}</p>
+        <Pie p={p} autor={autor} />
+      </div>
+    </article>
+  )
+}
+
+export function TarjetaPublicacion(props: Props<Publicacion>) {
+  const { p } = props
+  switch (p.tipo) {
+    case 'producto':
+      return <TarjetaProducto {...props} p={p} />
+    case 'servicio':
+      return <TarjetaServicio {...props} p={p} />
+    case 'proyecto':
+      return <TarjetaProyecto {...props} p={p} />
+    case 'evento':
+      return <TarjetaEvento {...props} p={p} />
+  }
 }
 
 export function ListaPublicaciones({
@@ -68,7 +155,7 @@ export function ListaPublicaciones({
   comunidades: Comunidad[]
 }) {
   return (
-    <ul className="grid gap-3">
+    <ul className="grid gap-4">
       {publicaciones.map((p) => (
         <li key={p.id}>
           <TarjetaPublicacion

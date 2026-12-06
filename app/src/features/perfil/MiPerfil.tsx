@@ -52,7 +52,7 @@ function FormularioPerfil({ usuario }: { usuario: Usuario }) {
       }}
     >
       <Tarjeta className="grid gap-4">
-        <h2 className="text-lg font-semibold">Datos académicos y profesionales</h2>
+        <h2 className="titular text-3xl">Datos académicos y profesionales</h2>
         {campo('nombre', 'Nombre')}
         {campo('carrera', 'Carrera o formación (opcional)')}
         {campo('biografia', 'Biografía (opcional)', { area: true })}
@@ -63,8 +63,8 @@ function FormularioPerfil({ usuario }: { usuario: Usuario }) {
         {campo('correoEspoch', 'Correo institucional ESPOCH (opcional)', { tipo: 'email', ayuda: 'No es obligatorio para usar la plataforma.' })}
       </Tarjeta>
       <Tarjeta className="grid gap-4">
-        <h2 className="text-lg font-semibold">Contacto</h2>
-        <p className="text-sm text-slate-600">
+        <h2 className="titular text-3xl">Contacto</h2>
+        <p className="text-sm text-noche/75">
           Solo se muestra en las publicaciones donde marques «Mostrar mi contacto».
         </p>
         {campo('correo', 'Correo de contacto (opcional)', { tipo: 'email' })}
@@ -82,8 +82,8 @@ function FormularioPerfil({ usuario }: { usuario: Usuario }) {
 function Bloque({ t, vacio, children, n }: { t: string; vacio: string; n: number; children: ReactNode }) {
   return (
     <Tarjeta>
-      <h3 className="mb-2 font-semibold">{t} ({n})</h3>
-      {n === 0 ? <p className="text-sm text-slate-500">{vacio}</p> : <ul className="grid gap-2 text-sm">{children}</ul>}
+      <h3 className="titular mb-2 text-2xl">{t} ({n})</h3>
+      {n === 0 ? <p className="text-sm text-noche/70">{vacio}</p> : <ul className="grid gap-2 text-sm">{children}</ul>}
     </Tarjeta>
   )
 }
@@ -106,12 +106,12 @@ function MiActividad({ usuario }: { usuario: Usuario }) {
   const inscripciones = extra.inscripciones.filter((i) => i.usuarioId === usuario.id)
 
   const enlace = (id: string, texto: string) => (
-    <Link to={`/publicacion/${id}`} className="text-emerald-800 underline">{texto}</Link>
+    <Link to={`/publicacion/${id}`} className="text-paramo underline">{texto}</Link>
   )
 
   return (
     <section aria-labelledby="mi-actividad" className="grid gap-3">
-      <h2 id="mi-actividad" className="text-xl font-bold">Mi actividad</h2>
+      <h2 id="mi-actividad" className="titular text-4xl">Mi actividad</h2>
       {usuario.advertencias > 0 && (
         <Aviso>Tienes {usuario.advertencias} advertencia(s) de moderación. Revisa las normas comunitarias.</Aviso>
       )}
@@ -125,14 +125,14 @@ function MiActividad({ usuario }: { usuario: Usuario }) {
           <li key={p.id} className="flex flex-wrap items-center gap-2">
             <Chip>{ETIQUETA_TIPO[p.tipo]}</Chip>
             {enlace(p.id, p.titulo)}
-            {p.estado === 'retirada' && <span className="text-xs text-red-700">Retirada por moderación</span>}
+            {p.estado === 'retirada' && <span className="text-xs text-alerta">Retirada por moderación</span>}
           </li>
         ))}
       </Bloque>
       <Bloque t="Solicitudes enviadas" n={enviadas.length} vacio="No has solicitado colaborar en proyectos.">
         {enviadas.map((s) => (
           <li key={s.id}>
-            {enlace(s.proyectoId, titulo(s.proyectoId))} · <strong>{ETIQUETA_ESTADO_SOLICITUD[s.estado]}</strong>
+            {enlace(s.proyectoId, titulo(s.proyectoId))}: <strong>{ETIQUETA_ESTADO_SOLICITUD[s.estado]}</strong>
           </li>
         ))}
       </Bloque>
@@ -142,7 +142,7 @@ function MiActividad({ usuario }: { usuario: Usuario }) {
           return (
             <li key={i.id}>
               {enlace(i.eventoId, titulo(i.eventoId))}
-              {ev?.tipo === 'evento' && <span className="text-slate-500"> · {fechaHora(ev.fechaHora)}</span>}
+              {ev?.tipo === 'evento' && <span className="text-noche/70">, {fechaHora(ev.fechaHora)}</span>}
             </li>
           )
         })}
@@ -159,7 +159,7 @@ export function MiPerfil() {
     <div className="grid gap-6">
       <Titulo
         accion={
-          <Link to={`/perfil/${usuario.id}`} className="text-sm text-emerald-800 underline">
+          <Link to={`/perfil/${usuario.id}`} className="text-sm text-paramo underline">
             Ver mi perfil público
           </Link>
         }
@@ -169,8 +169,8 @@ export function MiPerfil() {
       <FormularioPerfil key={usuario.id} usuario={usuario} />
       <MiActividad usuario={usuario} />
       <Tarjeta>
-        <h2 className="mb-2 font-semibold">Demostración</h2>
-        <p className="mb-3 text-sm text-slate-600">Restaura los datos de ejemplo del prototipo.</p>
+        <h2 className="titular mb-2 text-2xl">Demostración</h2>
+        <p className="mb-3 text-sm text-noche/75">Restaura los datos de ejemplo del prototipo.</p>
         {accion.exito && <div className="mb-3"><Aviso tipo="exito">{accion.exito}</Aviso></div>}
         <Boton
           variante="secundario"

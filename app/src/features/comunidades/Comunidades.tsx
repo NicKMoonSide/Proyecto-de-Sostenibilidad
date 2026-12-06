@@ -30,17 +30,17 @@ export function Comunidades() {
               <Tarjeta>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <h2 className="text-lg font-semibold">{c.nombre}</h2>
-                    <p className="text-sm text-slate-600">{c.descripcion}</p>
-                    <p className="mt-1 text-sm text-slate-500">
-                      {general ? 'Abierto a todas las personas' : `${miembros} miembros`} · {publicaciones} publicaciones
+                    <h2 className="titular text-3xl">{c.nombre}</h2>
+                    <p className="text-sm text-noche/75">{c.descripcion}</p>
+                    <p className="mt-1 text-sm text-noche/70">
+                      {general ? 'Abierto a todas las personas' : `${miembros} miembros`}, {publicaciones} publicaciones
                     </p>
                     {!general && (
-                      <p className="mt-1 text-xs text-amber-800">Pertenencia declarada, no verificada.</p>
+                      <p className="mt-1 text-xs text-amaranto">Pertenencia declarada, no verificada.</p>
                     )}
                   </div>
                   {general ? (
-                    <span className="rounded-full bg-emerald-50 px-2 py-1 text-xs text-emerald-800">Siempre disponible</span>
+                    <span className="rounded-full bg-brote/40 px-2 py-1 text-xs text-paramo">Siempre disponible</span>
                   ) : soyMiembro ? (
                     <Boton
                       variante="secundario"
@@ -58,7 +58,7 @@ export function Comunidades() {
                     </Boton>
                   )}
                 </div>
-                <Link to={`/?espacio=${c.id}`} className="mt-3 inline-block text-sm text-emerald-800 underline">
+                <Link to={`/?espacio=${c.id}`} className="mt-3 inline-block text-sm text-paramo underline">
                   Ver publicaciones
                 </Link>
               </Tarjeta>

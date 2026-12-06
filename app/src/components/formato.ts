@@ -4,6 +4,7 @@ const fmtFechaHora = new Intl.DateTimeFormat('es-EC', {
   month: 'short',
   hour: '2-digit',
   minute: '2-digit',
+  hourCycle: 'h23',
 })
 const fmtFecha = new Intl.DateTimeFormat('es-EC', { day: 'numeric', month: 'short', year: 'numeric' })
 const fmtPrecio = new Intl.NumberFormat('es-EC', { style: 'currency', currency: 'USD' })

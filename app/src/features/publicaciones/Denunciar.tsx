@@ -14,8 +14,8 @@ export function Denunciar({ p, usuario }: { p: Publicacion; usuario: Usuario }) 
   const [enviada, setEnviada] = useState(false)
 
   return (
-    <details className="rounded-xl border border-slate-200 bg-white p-4 text-sm">
-      <summary className="cursor-pointer font-medium text-red-700">Denunciar publicación</summary>
+    <details className="rounded-xl border border-noche bg-white p-4 text-sm">
+      <summary className="cursor-pointer font-medium text-alerta">Denunciar publicación</summary>
       {enviada ? (
         <div className="mt-3">
           <Aviso tipo="exito">Denuncia enviada. Un moderador la revisará; el contenido sigue visible mientras tanto.</Aviso>
@@ -33,7 +33,7 @@ export function Denunciar({ p, usuario }: { p: Publicacion; usuario: Usuario }) 
             id="motivo"
             value={motivo}
             onChange={(e) => setMotivo(e.target.value as MotivoDenuncia)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2"
+            className="rounded-xl border-2 border-noche bg-white px-3 py-2"
           >
             {MOTIVOS_DENUNCIA.map((m) => (
               <option key={m} value={m}>{ETIQUETA_MOTIVO[m]}</option>
@@ -46,7 +46,7 @@ export function Denunciar({ p, usuario }: { p: Publicacion; usuario: Usuario }) 
             maxLength={500}
             value={detalle}
             onChange={(e) => setDetalle(e.target.value)}
-            className="rounded-lg border border-slate-300 px-3 py-2"
+            className="rounded-xl border-2 border-noche px-3 py-2"
           />
           {accion.error && <Aviso>{accion.error}</Aviso>}
           <Boton type="submit" variante="peligro" disabled={accion.ocupado} className="justify-self-start">

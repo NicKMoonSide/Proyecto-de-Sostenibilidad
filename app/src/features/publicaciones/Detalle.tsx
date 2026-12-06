@@ -16,8 +16,8 @@ import { SeccionProyecto } from './SeccionProyecto'
 function Dato({ etiqueta, children }: { etiqueta: string; children: ReactNode }) {
   return (
     <div>
-      <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">{etiqueta}</dt>
-      <dd className="text-sm text-slate-800">{children}</dd>
+      <dt className="text-sm font-bold text-amaranto">{etiqueta}</dt>
+      <dd className="text-sm text-noche">{children}</dd>
     </div>
   )
 }
@@ -30,7 +30,7 @@ function Datos({ p }: { p: Publicacion }) {
       {p.ubicacion && <Dato etiqueta="Ubicación">{p.ubicacion}</Dato>}
       {p.enlace && (
         <Dato etiqueta="Enlace">
-          <a href={p.enlace} target="_blank" rel="noopener noreferrer" className="break-all text-emerald-800 underline">
+          <a href={p.enlace} target="_blank" rel="noopener noreferrer" className="break-all text-paramo underline">
             {p.enlace}
           </a>
         </Dato>
@@ -67,8 +67,8 @@ export function Detalle() {
     return (
       <div>
         <Titulo>Publicación no disponible</Titulo>
-        <p className="text-slate-600">No existe o fue retirada por moderación.</p>
-        <Link to="/" className="mt-4 inline-block text-emerald-800 underline">Volver al inicio</Link>
+        <p className="text-noche/75">No existe o fue retirada por moderación.</p>
+        <Link to="/" className="mt-4 inline-block text-paramo underline">Volver al inicio</Link>
       </div>
     )
   }
@@ -84,11 +84,11 @@ export function Detalle() {
           <InsigniaTipo tipo={p.tipo} />
           {comunidad && <Chip>{comunidad.tipo === 'general' ? 'Espacio general' : comunidad.siglas}</Chip>}
         </div>
-        <h1 className="text-2xl font-bold">{p.titulo}</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="titular text-5xl sm:text-6xl">{p.titulo}</h1>
+        <p className="mt-1 text-sm text-noche/70">
           Publicado {haceCuanto(p.creadoEn)} por{' '}
           {autor ? (
-            <Link to={`/perfil/${autor.id}`} className="text-emerald-800 underline">{autor.nombre}</Link>
+            <Link to={`/perfil/${autor.id}`} className="text-paramo underline">{autor.nombre}</Link>
           ) : (
             'usuario desconocido'
           )}
@@ -96,7 +96,7 @@ export function Detalle() {
         </p>
       </div>
       <Tarjeta>
-        <p className="mb-4 whitespace-pre-line text-slate-800">{p.descripcion}</p>
+        <p className="mb-4 whitespace-pre-line text-noche">{p.descripcion}</p>
         <Datos p={p} />
       </Tarjeta>
 

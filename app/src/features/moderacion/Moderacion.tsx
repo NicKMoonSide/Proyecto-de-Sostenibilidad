@@ -26,24 +26,24 @@ function FilaDenuncia({ d, catalogo }: { d: Denuncia; catalogo: Catalogo }) {
         <div className="flex flex-wrap items-center gap-2">
           {p && <InsigniaTipo tipo={p.tipo} />}
           <Chip>{ETIQUETA_MOTIVO[d.motivo]}</Chip>
-          <span className="ml-auto text-xs text-slate-500">{haceCuanto(d.creadoEn)}</span>
+          <span className="ml-auto text-xs text-noche/70">{haceCuanto(d.creadoEn)}</span>
         </div>
-        <p className="text-base font-semibold">
+        <p className="titular text-2xl">
           {p ? <Link to={`/publicacion/${p.id}`} className="underline">{p.titulo}</Link> : 'Publicación eliminada'}
         </p>
-        <p className="text-slate-600">
+        <p className="text-noche/75">
           Autor: {autor?.nombre ?? '—'}
-          {autor && autor.advertencias > 0 && ` (${autor.advertencias} advertencia(s) previas)`} · Denunciado por:{' '}
+          {autor && autor.advertencias > 0 && ` (${autor.advertencias} advertencia(s) previas)`}. Denunciado por:{' '}
           {nombre(d.denuncianteId)?.nombre ?? '—'}
         </p>
-        {d.detalle && <p className="rounded bg-slate-50 p-2">«{d.detalle}»</p>}
+        {d.detalle && <p className="rounded bg-lila/50 p-2">«{d.detalle}»</p>}
         <label htmlFor={`nota-${d.id}`} className="font-medium">Nota de la decisión</label>
         <textarea
           id={`nota-${d.id}`}
           rows={2}
           value={nota}
           onChange={(e) => setNota(e.target.value)}
-          className="rounded-lg border border-slate-300 px-3 py-2"
+          className="rounded-xl border-2 border-noche px-3 py-2"
         />
         {accion.error && <Aviso>{accion.error}</Aviso>}
         <div className="flex flex-wrap gap-2">
@@ -77,7 +77,7 @@ function Panel() {
         gravedad y reincidencia.
       </Aviso>
       <section aria-labelledby="pendientes">
-        <h2 id="pendientes" className="mb-2 text-lg font-semibold">Denuncias pendientes ({pendientes.length})</h2>
+        <h2 id="pendientes" className="mb-2 titular text-3xl">Denuncias pendientes ({pendientes.length})</h2>
         {pendientes.length === 0 ? (
           <EstadoVacio>No hay denuncias pendientes.</EstadoVacio>
         ) : (
@@ -87,13 +87,13 @@ function Panel() {
         )}
       </section>
       <section aria-labelledby="historial">
-        <h2 id="historial" className="mb-2 text-lg font-semibold">Historial de moderación</h2>
+        <h2 id="historial" className="mb-2 titular text-3xl">Historial de moderación</h2>
         {datos.acciones.length === 0 ? (
           <EstadoVacio>Aún no hay acciones registradas.</EstadoVacio>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <div className="overflow-x-auto rounded-xl border border-noche bg-white">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+              <thead className="bg-lila text-sm font-bold text-noche">
                 <tr>
                   <th scope="col" className="px-3 py-2">Fecha</th>
                   <th scope="col" className="px-3 py-2">Acción</th>
@@ -104,7 +104,7 @@ function Panel() {
               </thead>
               <tbody>
                 {datos.acciones.map((a) => (
-                  <tr key={a.id} className="border-t border-slate-100">
+                  <tr key={a.id} className="border-t border-noche/20">
                     <td className="px-3 py-2 whitespace-nowrap">{fechaHora(a.creadoEn)}</td>
                     <td className="px-3 py-2">{ETIQUETA_ACCION[a.accion]}</td>
                     <td className="px-3 py-2">{titulo(a.publicacionId)}</td>

@@ -1,4 +1,6 @@
 import { Link, useSearchParams } from 'react-router'
+import { motion } from 'motion/react'
+import { Plus } from 'lucide-react'
 import { useCatalogo } from '../../app/hooks'
 import { ListaPublicaciones } from '../../components/TarjetaPublicacion'
 import { Aviso, Cargando, EstadoVacio, Titulo } from '../../components/ui'
@@ -22,33 +24,48 @@ export function Feed() {
   return (
     <div>
       <Titulo
+        bajada="Lo que la comunidad trae hoy: cosas para vender, oficios, proyectos que buscan gente y eventos."
         accion={
-          <Link to="/crear" className="rounded-lg bg-emerald-700 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-800">
-            + Publicar
+          <Link
+            to="/crear"
+            className="pulsable inline-flex items-center gap-1.5 rounded-xl border-2 border-noche bg-brote px-4 py-2 font-bold text-noche"
+          >
+            <Plus aria-hidden="true" size={18} strokeWidth={2.75} />
+            Publicar
           </Link>
         }
       >
         Inicio
       </Titulo>
-      <div role="group" aria-label="Espacio" className="mb-4 flex flex-wrap gap-2">
-        {opciones.map((o) => (
-          <button
-            key={o.id || 'todo'}
-            type="button"
-            aria-pressed={espacio === o.id}
-            onClick={() => setParams(o.id ? { espacio: o.id } : {})}
-            className={`rounded-full px-3 py-1.5 text-sm ring-1 ${
-              espacio === o.id
-                ? 'bg-emerald-700 text-white ring-emerald-700'
-                : 'bg-white text-slate-700 ring-slate-300 hover:bg-slate-50'
-            }`}
-          >
-            {o.texto}
-          </button>
-        ))}
+      <div
+        role="group"
+        aria-label="Espacio"
+        className="mb-6 inline-flex flex-wrap gap-1 rounded-2xl border-2 border-noche bg-lila p-1"
+      >
+        {opciones.map((o) => {
+          const activo = espacio === o.id
+          return (
+            <button
+              key={o.id || 'todo'}
+              type="button"
+              aria-pressed={activo}
+              onClick={() => setParams(o.id ? { espacio: o.id } : {})}
+              className={`relative rounded-xl px-4 py-1.5 font-bold ${activo ? 'text-white' : 'text-noche hover:bg-white/60'}`}
+            >
+              {activo && (
+                <motion.span
+                  layoutId="pastilla-espacio"
+                  className="absolute inset-0 rounded-xl bg-amaranto"
+                  transition={{ type: 'spring', stiffness: 520, damping: 40 }}
+                />
+              )}
+              <span className="relative">{o.texto}</span>
+            </button>
+          )
+        })}
       </div>
       {lista.length === 0 ? (
-        <EstadoVacio>No hay publicaciones en este espacio todavía.</EstadoVacio>
+        <EstadoVacio>Este espacio todavía está vacío. Publica lo primero.</EstadoVacio>
       ) : (
         <ListaPublicaciones publicaciones={lista} usuarios={datos.usuarios} comunidades={datos.comunidades} />
       )}

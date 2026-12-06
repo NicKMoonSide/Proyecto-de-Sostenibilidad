@@ -18,16 +18,16 @@ export function Comentarios({ p, usuario, usuarios }: { p: Publicacion; usuario:
 
   return (
     <Tarjeta>
-      <h2 className="mb-3 text-lg font-semibold">Comentarios ({comentarios.length})</h2>
+      <h2 className="mb-3 titular text-3xl">Comentarios ({comentarios.length})</h2>
       {comentarios.length > 0 && (
         <ul className="mb-4 grid gap-3">
           {comentarios.map((c) => (
-            <li key={c.id} className="rounded-lg bg-slate-50 p-3">
+            <li key={c.id} className="rounded-lg bg-lila/50 p-3">
               <p className="text-sm">
                 <strong>{nombre(c.autorId)}</strong>{' '}
-                <span className="text-xs text-slate-500">{haceCuanto(c.creadoEn)}</span>
+                <span className="text-xs text-noche/70">{haceCuanto(c.creadoEn)}</span>
               </p>
-              <p className="text-sm text-slate-800">{c.texto}</p>
+              <p className="text-sm text-noche">{c.texto}</p>
             </li>
           ))}
         </ul>
@@ -52,7 +52,7 @@ export function Comentarios({ p, usuario, usuarios }: { p: Publicacion; usuario:
           onChange={(e) => setTexto(e.target.value)}
           aria-invalid={!!error}
           aria-describedby={error ? 'comentario-error' : undefined}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="rounded-xl border-2 border-noche px-3 py-2 text-sm"
         />
         {error && (
           <div id="comentario-error">

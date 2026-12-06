@@ -22,7 +22,7 @@ const nav = () => screen.getByRole('navigation', { name: 'Principal' })
 describe('sesión simulada (R1)', () => {
   it('sin sesión redirige a Entrar y al elegir usuario muestra el feed', async () => {
     montar('/eventos')
-    expect(await screen.findByRole('heading', { name: 'Plataforma Comunitaria' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Minga' })).toBeInTheDocument()
     await userEvent.click(await screen.findByRole('button', { name: /Ana Paredes/ }))
     expect(await screen.findByRole('heading', { name: 'Inicio' })).toBeInTheDocument()
     expect(screen.getByLabelText('Usuario actual')).toHaveTextContent('Ana Paredes')

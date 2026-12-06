@@ -11,13 +11,13 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Plataforma Comunitaria ESPOCH',
-        short_name: 'Comunidad',
+        name: 'Minga, comunidad ESPOCH',
+        short_name: 'Minga',
         description:
           'Productos, servicios, proyectos y eventos de la comunidad universitaria.',
         lang: 'es',
-        theme_color: '#047857',
-        background_color: '#f8fafc',
+        theme_color: '#6a1bb0',
+        background_color: '#ffffff',
         display: 'standalone',
         start_url: '/',
         icons: [

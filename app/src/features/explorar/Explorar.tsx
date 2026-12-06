@@ -6,7 +6,7 @@ import { buscar, type Filtros } from '../../domain/busqueda'
 import { CATEGORIAS, ETIQUETA_MODALIDAD, ETIQUETA_TIPO } from '../../domain/etiquetas'
 import type { Modalidad, TipoPublicacion } from '../../domain/tipos'
 
-const campo = 'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm'
+const campo = 'rounded-xl border-2 border-noche bg-white px-3 py-2 text-sm'
 
 /** R10.1-R10.3: búsqueda por texto y filtros combinables. */
 export function Explorar() {
@@ -25,7 +25,7 @@ export function Explorar() {
       <Titulo>Explorar</Titulo>
       <form role="search" onSubmit={(e) => e.preventDefault()} className="mb-4 grid gap-3 sm:grid-cols-2">
         <div className="flex flex-col gap-1 sm:col-span-2">
-          <label htmlFor="q" className="text-sm font-medium text-slate-700">
+          <label htmlFor="q" className="text-sm font-medium text-noche/85">
             Buscar
           </label>
           <input
@@ -38,7 +38,7 @@ export function Explorar() {
           />
         </div>
         <div className="flex flex-col gap-1">
-          <label htmlFor="f-tipo" className="text-sm font-medium text-slate-700">Tipo</label>
+          <label htmlFor="f-tipo" className="text-sm font-medium text-noche/85">Tipo</label>
           <select
             id="f-tipo"
             value={f.tipo}
@@ -52,7 +52,7 @@ export function Explorar() {
           </select>
         </div>
         <div className="flex flex-col gap-1">
-          <label htmlFor="f-cat" className="text-sm font-medium text-slate-700">Categoría</label>
+          <label htmlFor="f-cat" className="text-sm font-medium text-noche/85">Categoría</label>
           <select id="f-cat" value={f.categoria} onChange={(e) => cambiar({ categoria: e.target.value })} className={campo}>
             <option value="">Todas</option>
             {categorias.map((c) => (
@@ -61,7 +61,7 @@ export function Explorar() {
           </select>
         </div>
         <div className="flex flex-col gap-1">
-          <label htmlFor="f-mod" className="text-sm font-medium text-slate-700">Modalidad</label>
+          <label htmlFor="f-mod" className="text-sm font-medium text-noche/85">Modalidad</label>
           <select
             id="f-mod"
             value={f.modalidad}
@@ -75,7 +75,7 @@ export function Explorar() {
           </select>
         </div>
         <div className="flex flex-col gap-1">
-          <label htmlFor="f-esp" className="text-sm font-medium text-slate-700">Espacio</label>
+          <label htmlFor="f-esp" className="text-sm font-medium text-noche/85">Espacio</label>
           <select id="f-esp" value={f.comunidadId} onChange={(e) => cambiar({ comunidadId: e.target.value })} className={campo}>
             <option value="">Todos</option>
             {datos.comunidades.map((c) => (
@@ -84,7 +84,7 @@ export function Explorar() {
           </select>
         </div>
       </form>
-      <p aria-live="polite" className="mb-3 text-sm text-slate-600">
+      <p aria-live="polite" className="mb-3 text-sm text-noche/75">
         {resultados.length} {resultados.length === 1 ? 'resultado' : 'resultados'}
       </p>
       {resultados.length === 0 ? (

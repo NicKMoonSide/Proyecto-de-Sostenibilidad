@@ -23,46 +23,46 @@ export function PerfilPublico() {
       <Titulo
         accion={
           actual.id === u.id && (
-            <Link to="/perfil" className="text-sm text-emerald-800 underline">Editar perfil</Link>
+            <Link to="/perfil" className="text-sm text-paramo underline">Editar perfil</Link>
           )
         }
       >
         {u.nombre}
       </Titulo>
       <Tarjeta className="grid gap-3 text-sm">
-        {u.carrera && <p className="font-medium text-slate-700">{u.carrera}</p>}
+        {u.carrera && <p className="font-medium text-noche/85">{u.carrera}</p>}
         {u.biografia && <p>{u.biografia}</p>}
         {comunidades.length > 0 && (
           <p>
             Miembro declarado de: {comunidades.map((c) => c.siglas).join(', ')}{' '}
-            <span className="text-xs text-amber-800">(no verificado)</span>
+            <span className="text-xs text-amaranto">(no verificado)</span>
           </p>
         )}
         {u.habilidades.length > 0 && (
           <div>
-            <h2 className="mb-1 text-xs font-medium uppercase text-slate-500">Habilidades</h2>
+            <h2 className="mb-1 text-sm font-bold text-amaranto">Habilidades</h2>
             <div className="flex flex-wrap gap-1">{u.habilidades.map((h) => <Chip key={h}>{h}</Chip>)}</div>
           </div>
         )}
         {u.intereses.length > 0 && (
           <div>
-            <h2 className="mb-1 text-xs font-medium uppercase text-slate-500">Intereses</h2>
+            <h2 className="mb-1 text-sm font-bold text-amaranto">Intereses</h2>
             <div className="flex flex-wrap gap-1">{u.intereses.map((h) => <Chip key={h}>{h}</Chip>)}</div>
           </div>
         )}
         {u.experiencia && (
           <div>
-            <h2 className="mb-1 text-xs font-medium uppercase text-slate-500">Experiencia</h2>
+            <h2 className="mb-1 text-sm font-bold text-amaranto">Experiencia</h2>
             <p>{u.experiencia}</p>
           </div>
         )}
         {u.portafolio && (
-          <a href={u.portafolio} target="_blank" rel="noopener noreferrer" className="text-emerald-800 underline">
+          <a href={u.portafolio} target="_blank" rel="noopener noreferrer" className="text-paramo underline">
             Portafolio
           </a>
         )}
       </Tarjeta>
-      <h2 className="text-lg font-semibold">Publicaciones</h2>
+      <h2 className="titular text-3xl">Publicaciones</h2>
       {publicaciones.length === 0 ? (
         <EstadoVacio>Sin publicaciones activas.</EstadoVacio>
       ) : (

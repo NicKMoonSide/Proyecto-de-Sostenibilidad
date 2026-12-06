@@ -23,23 +23,23 @@ export function SeccionProyecto({ p, usuario, usuarios }: { p: Proyecto; usuario
 
   return (
     <Tarjeta>
-      <h2 className="mb-3 text-lg font-semibold">Proyecto</h2>
+      <h2 className="mb-3 titular text-3xl">Proyecto</h2>
       <dl className="mb-4 grid gap-3 text-sm sm:grid-cols-2">
         <div className="sm:col-span-2">
-          <dt className="text-xs font-medium uppercase text-slate-500">Objetivos</dt>
+          <dt className="text-sm font-bold text-amaranto">Objetivos</dt>
           <dd>{p.objetivos}</dd>
         </div>
         <div>
-          <dt className="text-xs font-medium uppercase text-slate-500">Estado</dt>
+          <dt className="text-sm font-bold text-amaranto">Estado</dt>
           <dd>{ETIQUETA_ESTADO_PROYECTO[p.estadoProyecto]}</dd>
         </div>
         <div>
-          <dt className="text-xs font-medium uppercase text-slate-500">Colaboradores</dt>
+          <dt className="text-sm font-bold text-amaranto">Colaboradores</dt>
           <dd>{aceptadas} aceptados de {p.colaboradoresNecesarios} necesarios</dd>
         </div>
         {p.habilidadesRequeridas.length > 0 && (
           <div className="sm:col-span-2">
-            <dt className="text-xs font-medium uppercase text-slate-500">Habilidades requeridas</dt>
+            <dt className="text-sm font-bold text-amaranto">Habilidades requeridas</dt>
             <dd className="mt-1 flex flex-wrap gap-1">
               {p.habilidadesRequeridas.map((h) => <Chip key={h}>{h}</Chip>)}
             </dd>
@@ -65,7 +65,7 @@ export function SeccionProyecto({ p, usuario, usuarios }: { p: Proyecto; usuario
                     'Estado actualizado.',
                   )
                 }
-                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                className="rounded-xl border-2 border-noche bg-white px-3 py-2 text-sm"
               >
                 {Object.entries(ETIQUETA_ESTADO_PROYECTO).map(([v, t]) => (
                   <option key={v} value={v}>{t}</option>
@@ -74,21 +74,21 @@ export function SeccionProyecto({ p, usuario, usuarios }: { p: Proyecto; usuario
             </div>
           </div>
           <div>
-            <h3 className="mb-2 font-semibold">Solicitudes recibidas ({solicitudes.length})</h3>
+            <h3 className="titular mb-2 text-2xl">Solicitudes recibidas ({solicitudes.length})</h3>
             {solicitudes.length === 0 ? (
-              <p className="text-sm text-slate-500">Aún no hay solicitudes.</p>
+              <p className="text-sm text-noche/70">Aún no hay solicitudes.</p>
             ) : (
               <ul className="grid gap-2">
                 {solicitudes.map((s) => (
-                  <li key={s.id} className="rounded-lg border border-slate-200 p-3">
+                  <li key={s.id} className="rounded-xl border-2 border-noche p-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <Link to={`/perfil/${s.usuarioId}`} className="font-medium text-emerald-800 underline">
+                      <Link to={`/perfil/${s.usuarioId}`} className="font-medium text-paramo underline">
                         {nombre(s.usuarioId)}
                       </Link>
                       <Chip>{ETIQUETA_ESTADO_SOLICITUD[s.estado]}</Chip>
                     </div>
-                    <p className="mt-1 text-sm text-slate-700">{s.mensaje}</p>
-                    <p className="text-xs text-slate-500">{haceCuanto(s.creadoEn)}</p>
+                    <p className="mt-1 text-sm text-noche/85">{s.mensaje}</p>
+                    <p className="text-xs text-noche/70">{haceCuanto(s.creadoEn)}</p>
                     {s.estado === 'pendiente' && (
                       <div className="mt-2 flex gap-2">
                         <Boton
@@ -138,7 +138,7 @@ export function SeccionProyecto({ p, usuario, usuarios }: { p: Proyecto; usuario
                 value={mensaje}
                 onChange={(e) => setMensaje(e.target.value)}
                 placeholder="Cuéntale qué puedes aportar"
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-xl border-2 border-noche px-3 py-2 text-sm"
               />
               <Boton type="submit" disabled={accion.ocupado} className="justify-self-start">
                 Solicitar colaborar

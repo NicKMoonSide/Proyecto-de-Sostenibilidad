@@ -1,35 +1,39 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import { CalendarDays, CircleAlert, CircleCheck, Handshake, Info, ShoppingBag, Wrench, type LucideIcon } from 'lucide-react'
 import { ETIQUETA_TIPO } from '../domain/etiquetas'
 import type { TipoPublicacion } from '../domain/tipos'
 
-const ESTILO_TIPO: Record<TipoPublicacion, string> = {
-  producto: 'bg-amber-100 text-amber-900 ring-amber-300',
-  servicio: 'bg-sky-100 text-sky-900 ring-sky-300',
-  proyecto: 'bg-violet-100 text-violet-900 ring-violet-300',
-  evento: 'bg-emerald-100 text-emerald-900 ring-emerald-300',
-}
-const ICONO_TIPO: Record<TipoPublicacion, string> = {
-  producto: '🛍️',
-  servicio: '🛠️',
-  proyecto: '🤝',
-  evento: '📅',
+const ICONO_TIPO: Record<TipoPublicacion, LucideIcon> = {
+  producto: ShoppingBag,
+  servicio: Wrench,
+  proyecto: Handshake,
+  evento: CalendarDays,
 }
 
-/** R3.2: insignia con texto y color distintos por tipo. */
+const ESTILO_TIPO: Record<TipoPublicacion, string> = {
+  producto: 'bg-white text-noche',
+  servicio: 'bg-brote text-noche',
+  proyecto: 'bg-lila text-noche',
+  evento: 'bg-amaranto text-white',
+}
+
+/** R3.2: insignia con texto, icono y color distintos por tipo. */
 export function InsigniaTipo({ tipo }: { tipo: TipoPublicacion }) {
+  const Icono = ICONO_TIPO[tipo]
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ${ESTILO_TIPO[tipo]}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border-2 border-noche px-2.5 py-0.5 text-sm font-bold ${ESTILO_TIPO[tipo]}`}
     >
-      <span aria-hidden="true">{ICONO_TIPO[tipo]}</span>
+      <Icono aria-hidden="true" size={15} strokeWidth={2.5} />
       {ETIQUETA_TIPO[tipo]}
     </span>
   )
 }
 
-export function Chip({ children }: { children: ReactNode }) {
+export function Chip({ children, icono: Icono, claro }: { children: ReactNode; icono?: LucideIcon; claro?: boolean }) {
   return (
-    <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-700">
+    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-sm font-medium text-noche ${claro ? 'bg-white' : 'bg-lila'}`}>
+      {Icono && <Icono aria-hidden="true" size={14} strokeWidth={2.25} />}
       {children}
     </span>
   )
@@ -37,20 +41,25 @@ export function Chip({ children }: { children: ReactNode }) {
 
 export function Aviso({ tipo = 'error', children }: { tipo?: 'error' | 'exito' | 'info'; children: ReactNode }) {
   const estilos = {
-    error: 'border-red-300 bg-red-50 text-red-800',
-    exito: 'border-emerald-300 bg-emerald-50 text-emerald-800',
-    info: 'border-sky-300 bg-sky-50 text-sky-800',
+    error: 'border-alerta bg-white text-alerta',
+    exito: 'border-noche bg-brote text-noche',
+    info: 'border-noche bg-lila text-noche',
   }
+  const Icono = { error: CircleAlert, exito: CircleCheck, info: Info }[tipo]
   return (
-    <div role={tipo === 'error' ? 'alert' : 'status'} className={`rounded-lg border px-3 py-2 text-sm ${estilos[tipo]}`}>
-      {children}
+    <div
+      role={tipo === 'error' ? 'alert' : 'status'}
+      className={`flex items-start gap-2 rounded-2xl border-2 px-3 py-2.5 text-[15px] font-medium ${estilos[tipo]}`}
+    >
+      <Icono aria-hidden="true" size={18} strokeWidth={2.5} className="mt-0.5 shrink-0" />
+      <div>{children}</div>
     </div>
   )
 }
 
 export function EstadoVacio({ children }: { children: ReactNode }) {
   return (
-    <p className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-500">
+    <p className="rounded-[28px] border-2 border-dashed border-noche bg-lila/60 p-8 text-center text-lg font-medium text-noche">
       {children}
     </p>
   )
@@ -58,29 +67,33 @@ export function EstadoVacio({ children }: { children: ReactNode }) {
 
 export function Cargando() {
   return (
-    <p role="status" className="p-6 text-center text-slate-500">
+    <p role="status" className="p-6 text-center font-medium text-noche/70">
       Cargando…
     </p>
   )
 }
 
-export function Titulo({ children, accion }: { children: ReactNode; accion?: ReactNode }) {
+export function Titulo({ children, accion, bajada }: { children: ReactNode; accion?: ReactNode; bajada?: ReactNode }) {
   return (
-    <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-      <h1 className="text-2xl font-bold text-slate-900">{children}</h1>
-      {accion}
+    <div className="mb-6">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <h1 className="titular text-5xl text-noche sm:text-6xl">{children}</h1>
+        {accion}
+      </div>
+      {bajada && <p className="mt-2 max-w-prose text-lg text-noche/75">{bajada}</p>}
     </div>
   )
 }
 
 export function Tarjeta({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-xl border border-slate-200 bg-white p-4 shadow-sm ${className}`}>{children}</section>
+  return <section className={`rounded-3xl border-2 border-noche bg-white p-5 ${className}`}>{children}</section>
 }
 
 const BOTON = {
-  primario: 'bg-emerald-700 text-white hover:bg-emerald-800',
-  secundario: 'bg-white text-slate-800 ring-1 ring-slate-300 hover:bg-slate-50',
-  peligro: 'bg-red-600 text-white hover:bg-red-700',
+  primario: 'bg-amaranto text-white',
+  secundario: 'bg-white text-noche',
+  verde: 'bg-brote text-noche',
+  peligro: 'bg-alerta text-white',
 }
 
 export function Boton({
@@ -92,7 +105,7 @@ export function Boton({
     <button
       type="button"
       {...props}
-      className={`inline-flex items-center justify-center gap-1 rounded-lg px-3 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50 ${BOTON[variante]} ${className}`}
+      className={`pulsable inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-noche px-4 py-2 text-[15px] font-bold disabled:cursor-not-allowed disabled:opacity-50 ${BOTON[variante]} ${className}`}
     />
   )
 }
@@ -113,23 +126,25 @@ export function Campo({
 }) {
   const desc = [error ? `${id}-error` : '', ayuda ? `${id}-ayuda` : ''].filter(Boolean).join(' ') || undefined
   return (
-    <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-sm font-medium text-slate-700">
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={id} className="text-[15px] font-bold text-noche">
         {etiqueta}
       </label>
       {children({
         id,
         'aria-invalid': !!error,
         'aria-describedby': desc,
-        className: `rounded-lg border px-3 py-2 text-sm ${error ? 'border-red-500' : 'border-slate-300'} bg-white`,
+        className: `rounded-xl border-2 bg-white px-3 py-2.5 text-base text-noche placeholder:text-noche/50 ${
+          error ? 'border-alerta' : 'border-noche'
+        }`,
       })}
       {ayuda && (
-        <p id={`${id}-ayuda`} className="text-xs text-slate-500">
+        <p id={`${id}-ayuda`} className="text-sm text-noche/70">
           {ayuda}
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="text-xs text-red-700">
+        <p id={`${id}-error`} className="text-sm font-semibold text-alerta">
           {error}
         </p>
       )}

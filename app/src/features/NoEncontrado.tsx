@@ -5,8 +5,8 @@ export function NoEncontrado() {
   return (
     <div>
       <Titulo>No encontrado</Titulo>
-      <p className="text-slate-600">La página que buscas no existe.</p>
-      <Link to="/" className="mt-4 inline-block text-emerald-800 underline">
+      <p className="text-noche/75">La página que buscas no existe.</p>
+      <Link to="/" className="mt-4 inline-block text-paramo underline">
         Volver al inicio
       </Link>
     </div>

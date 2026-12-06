@@ -1,4 +1,6 @@
 import { Link } from 'react-router'
+import { motion } from 'motion/react'
+import { Check } from 'lucide-react'
 import { useDatos } from '../../app/contextos'
 import { useAccion, useConsulta } from '../../app/hooks'
 import { Aviso, Boton, Tarjeta } from '../../components/ui'
@@ -20,25 +22,25 @@ export function SeccionEvento({ p, usuario, usuarios }: { p: Evento; usuario: Us
 
   return (
     <Tarjeta>
-      <h2 className="mb-2 text-lg font-semibold">Inscripciones</h2>
-      <p className="mb-3 text-sm text-slate-700">
+      <h2 className="mb-2 titular text-3xl">Inscripciones</h2>
+      <p className="mb-3 text-sm text-noche/85">
         <strong>{total}</strong> {total === 1 ? 'persona inscrita' : 'personas inscritas'}
         {p.cupo !== null && <> de {p.cupo} cupos</>}
-        {pasado && ' · Evento finalizado'}
+        {pasado && '. El evento ya terminó'}
       </p>
       {accion.error && <div className="mb-3"><Aviso>{accion.error}</Aviso></div>}
       {accion.exito && <div className="mb-3"><Aviso tipo="exito">{accion.exito}</Aviso></div>}
 
       {lista ? (
         <div>
-          <h3 className="mb-2 font-semibold">Lista de inscritos (solo la ves tú como organizador)</h3>
+          <h3 className="titular mb-2 text-2xl">Lista de inscritos (solo la ves tú como organizador)</h3>
           {lista.length === 0 ? (
-            <p className="text-sm text-slate-500">Todavía no hay inscritos.</p>
+            <p className="text-sm text-noche/70">Todavía no hay inscritos.</p>
           ) : (
             <ol className="list-decimal pl-5 text-sm">
               {lista.map((i) => (
                 <li key={i.id}>
-                  <Link to={`/perfil/${i.usuarioId}`} className="text-emerald-800 underline">
+                  <Link to={`/perfil/${i.usuarioId}`} className="text-paramo underline">
                     {usuarios.find((u) => u.id === i.usuarioId)?.nombre ?? 'Usuario'}
                   </Link>
                 </li>
@@ -47,8 +49,17 @@ export function SeccionEvento({ p, usuario, usuarios }: { p: Evento; usuario: Us
           )}
         </div>
       ) : inscrito ? (
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="text-sm font-medium text-emerald-800">✔ Estás inscrito</span>
+        <div className="flex flex-wrap items-center gap-4">
+          <motion.span
+            key={accion.exito ?? 'inscrito'}
+            initial={accion.exito ? { scale: 1.8, rotate: -18, opacity: 0 } : false}
+            animate={{ scale: 1, rotate: -6, opacity: 1 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 16 }}
+            className="titular inline-flex items-center gap-1.5 rounded-xl border-[3px] border-paramo px-3 py-1 text-2xl text-paramo"
+          >
+            <Check aria-hidden="true" size={22} strokeWidth={3} />
+            Estás inscrito
+          </motion.span>
           {!pasado && (
             <Boton
               variante="secundario"
