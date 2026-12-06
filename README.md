@@ -1,4 +1,4 @@
-# Plataforma Comunitaria Universitaria (ESPOCH)
+# OKa! · Plataforma Comunitaria Universitaria (ESPOCH)
 
 Prototipo navegable de una plataforma para publicar **productos, servicios, proyectos y eventos** de la comunidad universitaria. Es una web adaptable instalable como PWA. Los datos son de ejemplo y se guardan en el navegador (`localStorage`); todavía no hay servidor.
 

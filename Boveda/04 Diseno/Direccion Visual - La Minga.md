@@ -79,18 +79,25 @@ PRODUCTO (etiqueta)        SERVICIO (oficio)          PROYECTO (retazo cosido)  
 | Formas por tipo | `app/src/components/TarjetaPublicacion.tsx` |
 | Pastillas animadas (navegación y espacios) | `app/src/app/Layout.tsx`, `features/feed/Feed.tsx` (Motion `layoutId`) |
 | Sello «Estás inscrito» | `features/publicaciones/SeccionEvento.tsx` |
-| Nombre de trabajo «Minga» | `app/src/components/marca.ts` (una sola constante; cambiar ahí si se decide otro nombre) |
+| Nombre de la app: **OKa!** | `app/src/components/marca.ts` |
+| Modo oscuro | `app/src/app/tema.ts` + variables en `.dark` de `index.css` |
+| Campo de comas con cuadros | `app/src/components/EntradaEtiquetas.tsx` |
+| Transiciones de pantalla | `PaginaAnimada` en `app/src/app/Layout.tsx` |
+| Marquesina, sello ¡Nuevo!, botón de tema | `app/src/components/efectos.tsx` |
+| Confeti al inscribirse, solicitar, aceptar o publicar | `app/src/components/celebrar.ts` (canvas-confetti) |
+| Grano de papel impreso | utilidad `grano` en `index.css` (skill maximalist-design) |
 
 ## Capturas
 ![[minga-entrar-movil.png|260]] ![[minga-feed-movil.png|260]]
 ![[minga-feed-escritorio.png]]
 
 ## Pendiente
-- [ ] Confirmar el nombre «Minga» con el responsable.
-- [ ] Llevar la identidad a Figma (componentes y tokens) cuando esté instalado Figma Desktop.
+- [x] Nombre definido por el responsable: **OKa!** («La Minga» queda como nombre del concepto visual).
+- [x] Identidad llevada a Figma: [OKa! - Prototipo web](https://www.figma.com/design/DKfaKoRbtlv9gYEnA5sA0S).
 - [ ] Ilustraciones propias (Chimborazo, textiles) para los estados vacíos.
 
 ## Historial
 | Fecha | Cambio |
 |---|---|
 | 2026-12-05 | Creación (Kiro) |
+| 2026-12-06 | Nombre OKa!, modo oscuro, más animaciones, campo de comas, hover de botones y maquetas en Figma (Kiro) |

@@ -39,3 +39,4 @@ El responsable consideró que el primer diseño «olía a IA»: iconos emoji, fu
 | Fecha | Cambio |
 |---|---|
 | 2026-12-05 | Creación (Kiro) |
+| 2026-12-06 | Con autorización expresa del responsable se instaló la skill de terceros `maximalist-design` (danbyte123, commit a3f907a, revisada: solo instrucciones). Se añadió `canvas-confetti` (ISC). Figma conectado (plan Education, asiento Full) (Kiro) |
